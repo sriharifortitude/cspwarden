@@ -83,7 +83,7 @@ public class CliTests
     [Fact]
     public async Task Json_is_complete_and_has_empty_lists_not_nulls()
     {
-        var doc = JsonDocument.Parse((await Run("check", "--format", "json", "--headers", Fixture("headers.txt"))).Stdout).RootElement;
+        var doc = JsonElement.Parse((await Run("check", "--format", "json", "--headers", Fixture("headers.txt"))).Stdout);
         Assert.Equal(2, doc.GetProperty("policies").GetArrayLength());
         Assert.True(doc.GetProperty("policies")[1].GetProperty("reportOnly").GetBoolean());
         var first = doc.GetProperty("findings")[0];
